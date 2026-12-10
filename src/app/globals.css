@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* Two colours only: deep navy and white — invertible via html[data-polarity="light"]. */
+:root {
+  --navy-950: #050b1e;
+  --navy-900: #0a1330;
+  --navy-800: #0f1b44;
+  --navy-700: #1a2a63;
+  --sky-300: #c9d6f5;
+  --paper: #ffffff;
+  --mist: #eef1f8;
+
+  /* Semantic polarity tokens (Default: Navy primary, White secondary) */
+  --bg-a: #050b1e;
+  --bg-a-elev: #0a1330;
+  --ink-a: #ffffff;
+
+  --bg-b: #ffffff;
+  --bg-b-muted: #eef1f8;
+  --ink-b: #050b1e;
+
+  --accent-mid: #1a2a63;
+  --grid-line: rgba(255, 255, 255, 0.038);
+  --grid-glow: rgba(26, 42, 99, 0.45);
+  --map-dot: rgba(5, 11, 30, 0.2);
+  --map-stroke: rgba(5, 11, 30, 0.28);
+  --map-ink: #050b1e;
+  --map-badge-fg: #ffffff;
+}
+
+html[data-polarity="light"] {
+  --bg-a: #ffffff;
+  --bg-a-elev: #eef1f8;
+  --ink-a: #050b1e;
+
+  --bg-b: #050b1e;
+  --bg-b-muted: #0a1330;
+  --ink-b: #ffffff;
+
+  --grid-line: rgba(5, 11, 30, 0.045);
+  --grid-glow: rgba(201, 214, 245, 0.4);
+  --map-dot: rgba(255, 255, 255, 0.22);
+  --map-stroke: rgba(255, 255, 255, 0.3);
+  --map-ink: #ffffff;
+  --map-badge-fg: #050b1e;
+}
+
+@theme inline {
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-sky-300: var(--sky-300);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+
+  --color-surface-a: var(--bg-a);
+  --color-surface-a-elev: var(--bg-a-elev);
+  --color-ink-a: var(--ink-a);
+
+  --color-surface-b: var(--bg-b);
+  --color-surface-b-muted: var(--bg-b-muted);
+  --color-ink-b: var(--ink-b);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background-color: var(--bg-a);
+  color: var(--ink-a);
+  font-family: var(--font-montserrat), sans-serif;
+  overflow-x: clip;
+  transition:
+    background-color 0.28s ease,
+    color 0.28s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.navy-grid {
+  background-color: var(--bg-a);
+  background-image:
+    radial-gradient(
+      ellipse 65% 50% at 80% 15%,
+      var(--grid-glow) 0%,
+      transparent 65%
+    ),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    64px 64px,
+    64px 64px;
+}
+
+/* form fields (booking section inside Surface B card) */
+.light-field {
+  width: 100%;
+  border-radius: 0.875rem;
+  background-color: var(--bg-b);
+  border: 1.5px solid color-mix(in srgb, var(--ink-b) 22%, transparent);
+  padding: 0.85rem 1.1rem;
+  font-size: 0.9rem;
+  color: var(--ink-b);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+.light-field::placeholder {
+  color: color-mix(in srgb, var(--ink-b) 50%, transparent);
+}
+.light-field:focus {
+  outline: none;
+  border-color: var(--ink-b);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink-b) 14%, transparent);
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.875rem 1.25rem;
+  font-size: 0.875rem;
+  color: var(--paper);
+  outline: none;
+}
+.field:focus {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
