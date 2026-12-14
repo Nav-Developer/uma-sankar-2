@@ -2,16 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import ContrastRoundedIcon from "@mui/icons-material/ContrastRounded";
 import { siteConfig } from "@/data/site";
 import { usePolarity } from "@/components/ThemePolarityProvider";
 
 const { brand, nav, contact } = siteConfig;
-const WHATSAPP = `https://wa.me/${contact.whatsappDigits}`;
 const serif = { fontFamily: "var(--font-bodoni), serif" };
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState<string>("");
@@ -30,6 +32,7 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (!isHome) return;
     const els = nav
       .map((n) => document.getElementById(n.sectionId))
       .filter(Boolean) as HTMLElement[];
@@ -41,7 +44,7 @@ export default function Navbar() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -79,11 +82,12 @@ export default function Navbar() {
 
           <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main">
             {nav.map((n) => {
-              const isActive = active === n.sectionId;
+              const isActive = isHome && active === n.sectionId;
+              const href = isHome ? n.href : `/${n.href}`;
               return (
-                <a
+                <Link
                   key={n.href}
-                  href={n.href}
+                  href={href}
                   className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                     isActive
                       ? "text-surface-b"
@@ -102,7 +106,7 @@ export default function Navbar() {
                     />
                   )}
                   <span className="relative">{n.label}</span>
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -124,12 +128,12 @@ export default function Navbar() {
               </span>
             </button>
 
-            <a
-              href="#sessions"
+            <Link
+              href={isHome ? "#sessions" : "/#sessions"}
               className="hidden rounded-full bg-ink-b px-5 py-2.5 text-sm font-semibold text-surface-b transition hover:opacity-85 sm:block"
             >
               Book a session
-            </a>
+            </Link>
 
             <button
               onClick={() => setOpen(true)}
@@ -194,36 +198,32 @@ export default function Navbar() {
             <ul className="mt-10 flex-1">
               {nav.map((n) => (
                 <li key={n.href} className="border-b border-ink-a/15">
-                  <a
-                    href={n.href}
+                  <Link
+                    href={isHome ? n.href : `/${n.href}`}
                     onClick={() => setOpen(false)}
-                    className={`block py-4 text-4xl ${active === n.sectionId ? "text-ink-a" : "text-ink-a/55"}`}
+                    className={`block py-4 text-4xl ${isHome && active === n.sectionId ? "text-ink-a" : "text-ink-a/55"}`}
                     style={serif}
                   >
                     {n.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
             <div className="space-y-3">
-              <a
-                href="#sessions"
+              <Link
+                href={isHome ? "#sessions" : "/#sessions"}
                 onClick={() => setOpen(false)}
                 className="block rounded-full bg-ink-a py-3.5 text-center text-sm font-semibold text-surface-a"
               >
                 Book a session
-              </a>
+              </Link>
               <a
-                href={WHATSAPP}
-                target="_blank"
-                rel="noreferrer"
+                href={`mailto:${contact.email}`}
+                onClick={() => setOpen(false)}
                 className="block rounded-full border border-ink-a/30 py-3.5 text-center text-sm font-semibold"
               >
-                Chat on WhatsApp
+                Email {contact.email}
               </a>
-              <p className="pt-2 text-center text-xs text-ink-a/50">
-                {contact.phoneDisplay}
-              </p>
             </div>
           </motion.div>
         )}

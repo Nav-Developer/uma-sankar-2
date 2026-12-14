@@ -6,8 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import assests from "@/assets";
 import { siteConfig } from "@/data/site";
 
-const { hero, contact, brand } = siteConfig;
-const WHATSAPP = `https://wa.me/${contact.whatsappDigits}`;
+const { hero, brand } = siteConfig;
 const serif = { fontFamily: "var(--font-bodoni), serif" };
 
 /* The selling point: crypto jargon, said plainly. */
@@ -33,6 +32,7 @@ const PLAIN = [
 
 const TICKER = [
   "Bitcoin",
+  "Altcoins",
   "Beldex",
   "Privacy",
   "Tamil and English",
@@ -112,22 +112,19 @@ export default function HeroMotion() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.75 }}
-              className="mt-8 flex flex-wrap items-center gap-3"
+              className="mt-8 space-y-3"
             >
-              <a
-                href="#sessions"
-                className="rounded-full bg-ink-a px-7 py-3.5 text-sm font-semibold text-surface-a transition hover:opacity-85"
-              >
-                {hero.primaryCta}
-              </a>
-              <a
-                href={WHATSAPP}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-ink-a/35 px-7 py-3.5 text-sm font-semibold transition hover:bg-ink-a hover:text-surface-a"
-              >
-                {hero.secondaryCta}
-              </a>
+              <div>
+                <a
+                  href="#sessions"
+                  className="inline-flex rounded-full bg-ink-a px-7 py-3.5 text-sm font-semibold text-surface-a transition hover:opacity-85"
+                >
+                  {hero.primaryCta}
+                </a>
+              </div>
+              <p className="text-xs font-medium tracking-wide text-ink-a/60">
+                {hero.ctaTagline}
+              </p>
             </motion.div>
           </div>
 

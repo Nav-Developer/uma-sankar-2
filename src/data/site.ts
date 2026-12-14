@@ -90,6 +90,8 @@ export interface SessionTier {
   badge: string;
   title: string;
   price: string;
+  highlight: string;
+  highlightSub: string;
   duration: string;
   description: string;
   highlights: string[];
@@ -103,7 +105,7 @@ export interface FaqItem {
 }
 
 export interface SocialLink {
-  id: "instagram" | "youtube" | "x" | "community";
+  id: "instagram" | "youtube" | "x" | "email";
   label: string;
   handle: string;
   href: string;
@@ -126,9 +128,6 @@ export interface SiteConfig {
     coinName: string;
   };
   contact: {
-    phoneDisplay: string;
-    whatsappDigits: string;
-    // TODO: Replace with Umasankar S's official email address
     email: string;
   };
   nav: NavItem[];
@@ -142,7 +141,7 @@ export interface SiteConfig {
     portraitSrc: string;
     portraitAlt: string;
     primaryCta: string;
-    secondaryCta: string;
+    ctaTagline: string;
     tertiaryCta: string;
     floatingChips: [
       { label: string; sublabel: string },
@@ -219,6 +218,13 @@ export interface SiteConfig {
     subtitle: string;
     successTitle: string;
     successBody: string;
+    bankDetails: {
+      accountHolderName: string;
+      accountNumber: string;
+      bankName: string;
+      branch: string;
+      ifscCode: string;
+    };
     topics: SessionTopic[];
     languages: SessionLanguage[];
     timeSlots: TimeSlot[];
@@ -253,10 +259,7 @@ export const siteConfig: SiteConfig = {
     coinName: "BELDEX",
   },
   contact: {
-    phoneDisplay: "+91 77089 32389",
-    whatsappDigits: "917708932389",
-    // TODO: Replace with Umasankar S's official contact email
-    email: "hello@elevatewithumasankar.com",
+    email: "elevatewithumasankar@gmail.com",
   },
   nav: [
     { label: "About", href: "#about", sectionId: "about" },
@@ -273,13 +276,14 @@ export const siteConfig: SiteConfig = {
     headlineAccent: "Bitcoin & Beldex",
     headlineSuffix: "in plain language.",
     tagline:
-      "Speaking across India, UAE, Sri Lanka, and Malaysia — guiding investors, business owners, and everyday learners through Bitcoin, Beldex, and digital business with clarity.",
+      "Speaking across India, UAE, Sri Lanka, and Malaysia — guiding investors, business owners, and everyday learners through Bitcoin, altcoins (especially Beldex), and digital business with clarity.",
     // TODO: Replace /public/images/umashankar.png with studio cut-out PNG portrait
     portraitSrc: "/images/umashankar.png",
     portraitAlt: "Portrait of Umasankar S, Crypto Strategist and Mentor",
     primaryCta: "Book a 1:1 Call",
-    secondaryCta: "Chat on WhatsApp",
-    tertiaryCta: "See Session Fees",
+    ctaTagline:
+      "1:1 Clarity Sessions · Tamil & English · Online & In-Person in Madurai",
+    tertiaryCta: "Explore 1:1 Sessions",
     floatingChips: [
       { label: "5K+ people guided", sublabel: "Across India & abroad" },
       { label: "13K community", sublabel: "@elevatewithumasankar" },
@@ -314,7 +318,7 @@ export const siteConfig: SiteConfig = {
         headline: "Connecting Tamil Entrepreneurs",
         summary:
           "Practical conversations with business owners across 11 Tamil Nadu districts, 4 Indian states, UAE, Sri Lanka, and Malaysia.",
-        metric: "30K+",
+        metric: "5K+",
         metricLabel: "Community Reach",
         topic: "Business Mentorship",
       },
@@ -419,43 +423,51 @@ export const siteConfig: SiteConfig = {
   },
   story: {
     eyebrow: "My Journey",
-    headline: "Why I started teaching — and why honesty comes first.",
+    headline: "Why I started teaching — and why patience comes first.",
     beats: [
       {
-        id: "mother",
+        id: "uncle",
         step: "01",
-        eyebrow: "Where it began",
-        headline: "It started with my mother.",
-        // TODO: Client to personalize this paragraph with his mother's exact story
-        body: "Watching my mother work hard and stay steady through tough times taught me what real financial respect means for a family. That pushed me to look closely at how money is changing — not for quick thrills, but for honest stability.",
+        eyebrow: "2017 · School Days",
+        headline: "My uncle introduced me to crypto.",
+        body: "It started during my school days in 2017 when my uncle first introduced me to the crypto world and told me about Bitcoin. Back then, everything was brand new — we stepped in out of curiosity without knowing how to study the market.",
         takeaway:
-          "Every rupee a family earns takes hard work. Clarity should always come before risk.",
-        milestone: "Madurai Roots",
-        todo: "Personalize mother's story",
+          "Every journey begins with a spark — mine started with my uncle in 2017.",
+        milestone: "2017 · First Introduction",
       },
       {
-        id: "bitcoin",
+        id: "buy-btc",
         step: "02",
-        eyebrow: "Learning the hard way",
-        headline: "Bitcoin taught me patience.",
-        body: "When I first studied Bitcoin, I saw how much confusion existed around me. People were jumping in based on rumours. I decided to focus on teaching the basics clearly so nobody around me learns blindly.",
+        eyebrow: "First Purchase",
+        headline: "Bought 3 Bitcoin worth ₹70,000.",
+        body: "Without studying or understanding how crypto cycles worked at the time, we bought 3 Bitcoin worth ₹70,000. Soon after buying, the market dropped and the value fell to ₹20,000 — shaking our confidence.",
         takeaway:
-          "Once you understand fixed 21M scarcity and cycles, hype stops controlling your decisions.",
-        milestone: "Foundation in Sound Money",
+          "Buying without studying turns every normal market dip into panic.",
+        milestone: "3 BTC · ₹70K → ₹20K",
       },
       {
-        id: "beldex",
+        id: "sold-btc",
         step: "03",
-        eyebrow: "Community & Seminars",
-        headline: "Sharing Beldex & crypto clarity across towns.",
-        body: "From small group talks in Madurai to full seminar halls across Tamil Nadu, our focus has stayed simple: answer every question openly, show real tools, and build a grounded community.",
+        eyebrow: "The Hard Lesson",
+        headline: "Lost patience and sold 2 coins.",
+        body: "After 6 months, we lost patience and sold 2 of those Bitcoin. You already know how expensive Bitcoin became later — reaching tens of thousands of dollars per coin. That moment proved to me that patience is the real key.",
         takeaway:
-          "Real trust grows when you sit face-to-face in seminar halls and answer every honest doubt.",
-        milestone: "11 TN Districts & Abroad",
+          "Losing patience costs far more than any dip. Patience is the key.",
+        milestone: "6 Months · Lesson in Patience",
+      },
+      {
+        id: "lesson-beldex",
+        step: "04",
+        eyebrow: "Why I Teach Today",
+        headline: "Don't make the mistake we did.",
+        body: "Once I learned that patience and real research come first, I explored over 30,000+ crypto coins and found Beldex. Today I guide everyday learners and investors clearly so you study deeply and never repeat our mistake.",
+        takeaway:
+          "Out of 30,000+ crypto coins, research with clarity — and don't make the mistake we did.",
+        milestone: "Beldex · Clarity Over Hype",
       },
     ],
     reachCounter: {
-      value: 30000,
+      value: 5000,
       suffix: "+",
       label: "People Reached",
       sublabel: "Through seminars, reels, and 1:1 conversations",
@@ -525,6 +537,30 @@ export const siteConfig: SiteConfig = {
         summary:
           "Travelling between towns to meet learners in person and hear what everyday families actually struggle to understand.",
         highlightTag: "On the Road",
+        objectPosition: "top",
+      },
+      {
+        id: "leadership-circle",
+        image: assests.images.me4,
+        title: "Keynote & Community Leadership Session",
+        category: "beldex",
+        categoryLabel: "Beldex Seminar",
+        location: "South India Chapter",
+        summary:
+          "Discussing privacy-first blockchain utility, long-term patience, and responsible community growth with regional leaders.",
+        highlightTag: "BELDEX · Keynote",
+        objectPosition: "center",
+      },
+      {
+        id: "mentor-portrait",
+        image: assests.images.me,
+        title: "1:1 Strategy & Mentorship Sessions",
+        category: "community",
+        categoryLabel: "1:1 Mentorship",
+        location: "Madurai & Online",
+        summary:
+          "Helping individuals, families, and founders build grounded crypto clarity across India, UAE, Sri Lanka, and Malaysia.",
+        highlightTag: "1:1 Advisory",
         objectPosition: "top",
       },
     ],
@@ -667,6 +703,8 @@ export const siteConfig: SiteConfig = {
         badge: "Video Call · Anywhere",
         title: "Online 1:1 Session",
         price: "₹599",
+        highlight: "Clarity First",
+        highlightSub: "Live 1:1 guidance",
         duration: "45 min video call",
         description:
           "Speak one-to-one on video call from anywhere in India, UAE, Sri Lanka, or Malaysia — in Tamil or English.",
@@ -675,13 +713,15 @@ export const siteConfig: SiteConfig = {
           "Beldex awareness & safe setup walkthrough",
           "Open Q&A for all your personal doubts",
         ],
-        ctaLabel: "Choose Online (₹599)",
+        ctaLabel: "Book Online 1:1",
       },
       {
         id: "offline",
         badge: "In Person · Madurai",
         title: "Offline 1:1 Session",
         price: "₹999",
+        highlight: "Deep Strategy",
+        highlightSub: "Personal table talk",
         duration: "60 min face-to-face",
         description:
           "Meet in person in Madurai for a focused sit-down — ideal for business owners, families, or deeper strategy talks.",
@@ -690,7 +730,7 @@ export const siteConfig: SiteConfig = {
           "Deep-dive on Bitcoin, Beldex & digital business",
           "Clear checklist of next steps to study safely",
         ],
-        ctaLabel: "Choose In-Person (₹999)",
+        ctaLabel: "Book In-Person 1:1",
       },
     ],
     faqs: [
@@ -716,7 +756,7 @@ export const siteConfig: SiteConfig = {
         id: "faq-booking",
         question: "How does booking work after I fill the form?",
         answer:
-          "Once you fill in your name, city, phone number, and preferred topic, clicking Continue opens a pre-written WhatsApp message directly to +91 77089 32389 so we can confirm your exact time slot.",
+          "Once you fill in your details, transfer the session fee, attach your payment receipt, and submit, your booking is logged immediately and you will receive a confirmation email while we verify your payment.",
       },
     ],
   },
@@ -724,10 +764,17 @@ export const siteConfig: SiteConfig = {
     eyebrow: "Book Your Time",
     headline: "Tell me what you want to learn.",
     subtitle:
-      "Pick your format, topic, and language below. Clicking continue opens a ready WhatsApp message to +91 77089 32389 so we can fix a time.",
-    successTitle: "Your WhatsApp message is ready",
+      "Pick your format, topic, and language, transfer the session fee, and attach your payment receipt below. A confirmation email will be sent right after submission.",
+    successTitle: "Thank you! Booking received.",
     successBody:
-      "We opened your pre-filled session request in WhatsApp. If your browser blocked the popup, use the buttons below or copy the message.",
+      "Thank you for submitting your booking. We will check your payment and details, and reach out to you soon. Thanks!",
+    bankDetails: {
+      accountHolderName: "UMASANKAR",
+      accountNumber: "110062866106",
+      bankName: "Canara Bank",
+      branch: "P & T Nagar, Madurai",
+      ifscCode: "CNRB0003054",
+    },
     topics: [
       "Crypto Basics",
       "Bitcoin Fundamentals",
@@ -765,10 +812,10 @@ export const siteConfig: SiteConfig = {
       isPlaceholder: true,
     },
     {
-      id: "community",
-      label: "WhatsApp Desk",
-      handle: "+91 77089 32389",
-      href: "https://wa.me/917708932389",
+      id: "email",
+      label: "Email Desk",
+      handle: "elevatewithumasankar@gmail.com",
+      href: "mailto:elevatewithumasankar@gmail.com",
     },
   ],
   footer: {

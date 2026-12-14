@@ -3,9 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import ArrowUpwardRoundedIcon from "@mui/icons-material/ArrowUpwardRounded";
-import ChatBubbleOutlineRoundedIcon from "@mui/icons-material/ChatBubbleOutlineRounded";
 import ContrastRoundedIcon from "@mui/icons-material/ContrastRounded";
-import { siteConfig } from "@/data/site";
 import { usePolarity } from "@/components/ThemePolarityProvider";
 
 export default function QuickAssistBar() {
@@ -51,16 +49,6 @@ export default function QuickAssistBar() {
             />
             <span>{isLightMode ? "Navy" : "Light"}</span>
           </button>
-
-          <a
-            href={`https://wa.me/${siteConfig.contact.whatsappDigits}`}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-ink-a/25 bg-surface-a px-4 py-2.5 text-xs font-semibold tracking-wide text-ink-a shadow-[0_14px_30px_-10px_rgba(5,11,30,0.55)] transition hover:-translate-y-0.5"
-          >
-            <ChatBubbleOutlineRoundedIcon sx={{ fontSize: 16 }} />
-            <span>WhatsApp</span>
-          </a>
 
           <button
             type="button"

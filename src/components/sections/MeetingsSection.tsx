@@ -1,15 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
-import ZoomInRoundedIcon from "@mui/icons-material/ZoomInRounded";
-import PlaceRoundedIcon from "@mui/icons-material/PlaceRounded";
+import { useState } from "react";
+import Link from "next/link";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import { MeetingCategory, siteConfig } from "@/data/site";
 import FadeIn from "@/components/animations/FadeIn";
+import PhotoGalleryGrid from "@/components/ui/PhotoGalleryGrid";
 
 const serif = { fontFamily: "var(--font-bodoni), serif" };
 
@@ -20,57 +17,50 @@ const FILTERS: { id: MeetingCategory; label: string }[] = [
   { id: "community", label: "Community Meets" },
 ];
 
-export default function MeetingsSection() {
-  const reduced = useReducedMotion();
-  const [filter, setFilter] = useState<MeetingCategory>("all");
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+interface MeetingsSectionProps {
+  mode?: "preview" | "full";
+}
 
-  const items =
+export default function MeetingsSection({
+  mode = "preview",
+}: MeetingsSectionProps) {
+  const [filter, setFilter] = useState<MeetingCategory>("all");
+
+  const filteredItems =
     filter === "all"
       ? siteConfig.meetings.items
       : siteConfig.meetings.items.filter((m) => m.category === filter);
 
-  const lightboxItem =
-    lightboxIdx !== null ? (items[lightboxIdx] ?? null) : null;
-
-  const showPrev = useCallback(() => {
-    setLightboxIdx((prev) =>
-      prev === null ? null : (prev - 1 + items.length) % items.length,
-    );
-  }, [items.length]);
-
-  const showNext = useCallback(() => {
-    setLightboxIdx((prev) =>
-      prev === null ? null : (prev + 1) % items.length,
-    );
-  }, [items.length]);
-
-  useEffect(() => {
-    if (lightboxIdx === null) return;
-    document.body.style.overflow = "hidden";
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxIdx(null);
-      if (e.key === "ArrowLeft") showPrev();
-      if (e.key === "ArrowRight") showNext();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [lightboxIdx, showPrev, showNext]);
+  // Preview shows 5 photo cards + 1 Invite card = 6 cards total; full page shows all photos.
+  const items = mode === "preview" ? filteredItems.slice(0, 5) : filteredItems;
 
   return (
     <section
       id="meetings"
-      className="relative bg-surface-b py-20 text-ink-b transition-colors duration-300 md:py-28"
+      className={`relative bg-surface-b text-ink-b transition-colors duration-300 ${
+        mode === "full" ? "pb-24 pt-32 md:pb-32 md:pt-36" : "py-20 md:py-28"
+      }`}
     >
       <div className="mx-auto max-w-7xl px-6">
+        {mode === "full" && (
+          <div className="mb-8">
+            <Link
+              href="/#meetings"
+              className="inline-flex items-center gap-2 rounded-full border border-ink-b/20 bg-surface-b-muted px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-ink-b transition hover:bg-ink-b hover:text-surface-b"
+            >
+              <ArrowBackRoundedIcon sx={{ fontSize: 15 }} />
+              <span>Back to Home</span>
+            </Link>
+          </div>
+        )}
+
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <FadeIn>
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-ink-b/55">
-                {siteConfig.meetings.eyebrow}
+                {mode === "full"
+                  ? "Full Gallery · Seminars & Field Sessions"
+                  : siteConfig.meetings.eyebrow}
               </p>
               <h2
                 className="mt-3 text-4xl leading-[1.04] tracking-[-0.02em] text-ink-b md:text-6xl"
@@ -98,10 +88,7 @@ export default function MeetingsSection() {
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => {
-                      setFilter(f.id);
-                      setLightboxIdx(null);
-                    }}
+                    onClick={() => setFilter(f.id)}
                     className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                       active
                         ? "bg-ink-b text-surface-b shadow-sm"
@@ -116,187 +103,64 @@ export default function MeetingsSection() {
           </FadeIn>
         </div>
 
-        {/* Gallery Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, idx) => (
-            <FadeIn key={item.id} delay={idx * 0.04}>
-              <motion.article
-                whileHover={reduced ? undefined : { y: -4 }}
-                transition={{ duration: 0.22, ease: "easeOut" }}
-                className="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-surface-b-muted ring-1 ring-ink-b/12 transition-shadow hover:shadow-[0_22px_50px_-24px_rgba(5,11,30,0.3)]"
-              >
-                <button
-                  type="button"
-                  onClick={() => setLightboxIdx(idx)}
-                  aria-label={`Inspect ${item.title}`}
-                  className="relative aspect-[4/3.6] w-full cursor-pointer overflow-hidden bg-navy-950 text-left"
-                >
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    placeholder="blur"
-                    sizes="(min-width: 1024px) 380px, (min-width: 768px) 46vw, 94vw"
-                    className={`object-cover transition-transform duration-500 group-hover:scale-[1.03] ${
-                      item.objectPosition === "center"
-                        ? "object-center"
-                        : "object-top"
-                    }`}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#050b1e]/75 via-transparent to-transparent"
-                  />
-                  <span className="absolute left-4 top-4 rounded-full bg-navy-950/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-xs">
-                    {item.highlightTag}
+        <PhotoGalleryGrid
+          key={`${mode}-${filter}`}
+          items={items}
+          cardSurfaceClass="bg-surface-b-muted"
+          trailingCard={
+            <FadeIn delay={0.12}>
+              <div className="flex h-full flex-col justify-between rounded-[2rem] bg-surface-a p-7 text-ink-a ring-1 ring-ink-a/12 shadow-[0_24px_60px_-20px_rgba(5,11,30,0.35)] sm:p-8">
+                <div>
+                  <span className="inline-block rounded-full bg-ink-a/12 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-a">
+                    Invite to Speak
                   </span>
-                  <span className="absolute bottom-3.5 right-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-navy-950 shadow-md transition group-hover:scale-105">
-                    <ZoomInRoundedIcon sx={{ fontSize: 18 }} />
-                  </span>
-                </button>
-
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink-b/55">
-                      <PlaceRoundedIcon sx={{ fontSize: 14 }} />
-                      <span>{item.location}</span>
-                    </p>
-                    <h3
-                      className="mt-2 text-2xl leading-snug text-ink-b"
-                      style={{ ...serif, fontWeight: 700 }}
-                    >
-                      {item.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink-b/70">
-                      {item.summary}
-                    </p>
-                  </div>
+                  <h3
+                    className="mt-5 text-3xl leading-tight text-ink-a"
+                    style={{ ...serif, fontWeight: 700 }}
+                  >
+                    Host a BELDEX &amp; Bitcoin Awareness Talk
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-a/75">
+                    Want Umasankar S to speak to your business group, trade
+                    circle, or community organization in Tamil Nadu or abroad?
+                    Send a quick email to {siteConfig.contact.email}.
+                  </p>
                 </div>
-              </motion.article>
+
+                <div className="mt-7 space-y-3 border-t border-ink-a/15 pt-5">
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-ink-a/60">
+                    Madurai · 11 TN Districts · UAE · Sri Lanka · Malaysia
+                  </p>
+                  <Link
+                    href="/#contact"
+                    className="inline-flex w-full items-center justify-center rounded-full bg-ink-a px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-surface-a transition hover:opacity-85"
+                  >
+                    Request a Group Session
+                  </Link>
+                </div>
+              </div>
             </FadeIn>
-          ))}
+          }
+        />
 
-          {/* Editorial Invite Card */}
-          <FadeIn delay={0.12}>
-            <div className="flex h-full flex-col justify-between rounded-[2rem] bg-surface-a p-7 text-ink-a ring-1 ring-ink-a/12 shadow-[0_24px_60px_-20px_rgba(5,11,30,0.35)] sm:p-8">
-              <div>
-                <span className="inline-block rounded-full bg-ink-a/12 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-a">
-                  Invite to Speak
-                </span>
-                <h3
-                  className="mt-5 text-3xl leading-tight text-ink-a"
-                  style={{ ...serif, fontWeight: 700 }}
-                >
-                  Host a BELDEX &amp; Bitcoin Awareness Talk
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-a/75">
-                  Want Umasankar S to speak to your business group, trade circle,
-                  or community organization in Tamil Nadu or abroad? Send a quick
-                  request on WhatsApp.
-                </p>
-              </div>
-
-              <div className="mt-7 space-y-3 border-t border-ink-a/15 pt-5">
-                <p className="text-xs font-medium uppercase tracking-[0.14em] text-ink-a/60">
-                  Madurai · 11 TN Districts · UAE · Sri Lanka · Malaysia
-                </p>
-                <a
-                  href="#contact"
-                  className="inline-flex w-full items-center justify-center rounded-full bg-ink-a px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-surface-a transition hover:opacity-85"
-                >
-                  Request a Group Session
-                </a>
-              </div>
+        {mode === "preview" && (
+          <FadeIn delay={0.1}>
+            <div className="mt-12 flex flex-col items-center justify-center gap-3 text-center">
+              <Link
+                href="/gallery"
+                className="inline-flex items-center gap-2.5 rounded-full bg-ink-b px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-surface-b shadow-[0_14px_34px_-14px_rgba(5,11,30,0.45)] transition hover:-translate-y-0.5 hover:opacity-90 sm:text-sm"
+              >
+                <span>Show More</span>
+                <ArrowForwardRoundedIcon sx={{ fontSize: 17 }} />
+              </Link>
+              <p className="text-xs text-ink-b/55">
+                View all {siteConfig.meetings.items.length} seminar &amp;
+                community photos on the gallery page
+              </p>
             </div>
           </FadeIn>
-        </div>
-      </div>
-
-      {/* Lightbox */}
-      <AnimatePresence>
-        {lightboxItem && lightboxIdx !== null && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={lightboxItem.title}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setLightboxIdx(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-navy-950/85 p-4 backdrop-blur-sm sm:p-8"
-          >
-            <motion.div
-              initial={reduced ? false : { scale: 0.96, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={reduced ? undefined : { scale: 0.96, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl overflow-hidden rounded-[2rem] border border-white/20 bg-navy-950 text-white shadow-2xl"
-            >
-              <div className="flex items-center justify-between border-b border-white/15 px-5 py-3.5">
-                <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/75">
-                  Photo {lightboxIdx + 1} of {items.length} ·{" "}
-                  {lightboxItem.categoryLabel}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setLightboxIdx(null)}
-                  aria-label="Close photo preview"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white hover:bg-white hover:text-navy-950"
-                >
-                  <CloseRoundedIcon fontSize="small" />
-                </button>
-              </div>
-
-              <div className="relative aspect-[4/3] w-full bg-mist sm:aspect-[16/11]">
-                <Image
-                  src={lightboxItem.image}
-                  alt={lightboxItem.title}
-                  fill
-                  sizes="(min-width: 768px) 760px, 95vw"
-                  className="object-contain"
-                />
-
-                {items.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={showPrev}
-                      aria-label="Previous photo"
-                      className="absolute left-3 top-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-navy-950/85 p-2.5 text-white shadow-md backdrop-blur-xs transition hover:bg-white hover:text-navy-950"
-                    >
-                      <ArrowBackRoundedIcon fontSize="small" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={showNext}
-                      aria-label="Next photo"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer rounded-full bg-navy-950/85 p-2.5 text-white shadow-md backdrop-blur-xs transition hover:bg-white hover:text-navy-950"
-                    >
-                      <ArrowForwardRoundedIcon fontSize="small" />
-                    </button>
-                  </>
-                )}
-              </div>
-
-              <div className="border-t border-white/15 p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">
-                  {lightboxItem.location}
-                </p>
-                <h3
-                  className="mt-1 text-2xl text-white"
-                  style={{ ...serif, fontWeight: 700 }}
-                >
-                  {lightboxItem.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/75">
-                  {lightboxItem.summary}
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
         )}
-      </AnimatePresence>
+      </div>
     </section>
   );
 }

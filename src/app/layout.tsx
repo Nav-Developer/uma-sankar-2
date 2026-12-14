@@ -13,23 +13,120 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || siteConfig.brand.siteUrl;
+const SHARE_IMAGE = "/images/og-image.jpg";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.brand.siteUrl),
-  title: siteConfig.brand.metaTitle,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: siteConfig.brand.metaTitle,
+    template: `%s | ${siteConfig.brand.wordmark}`,
+  },
   description: siteConfig.brand.metaDescription,
+  keywords: [
+    "Umasankar S",
+    "Crypto Strategist",
+    "Crypto Mentor",
+    "Madurai Crypto Speaker",
+    "Bitcoin Education Tamil",
+    "Altcoins",
+    "Beldex",
+    "Digital Business Mentorship",
+    "1:1 Crypto Session",
+    "India UAE Sri Lanka Malaysia",
+  ],
+  authors: [{ name: siteConfig.brand.fullName, url: SITE_URL }],
+  creator: siteConfig.brand.fullName,
+  publisher: siteConfig.brand.fullName,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png" },
+    ],
+    apple: [{ url: "/icon.png" }],
+    shortcut: ["/favicon.ico"],
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: siteConfig.brand.siteUrl,
+    url: SITE_URL,
     siteName: siteConfig.brand.wordmark,
     title: siteConfig.brand.metaTitle,
     description: siteConfig.brand.metaDescription,
+    images: [
+      {
+        url: SHARE_IMAGE,
+        width: 706,
+        height: 1000,
+        alt: `${siteConfig.brand.fullName} — ${siteConfig.brand.title}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.brand.metaTitle,
     description: siteConfig.brand.metaDescription,
+    images: [SHARE_IMAGE],
   },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: siteConfig.brand.fullName,
+      jobTitle: siteConfig.brand.title,
+      description: siteConfig.brand.metaDescription,
+      url: SITE_URL,
+      email: `mailto:${siteConfig.contact.email}`,
+      image: `${SITE_URL}${SHARE_IMAGE}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Madurai",
+        addressRegion: "Tamil Nadu",
+        addressCountry: "IN",
+      },
+      sameAs: siteConfig.socials
+        .filter((s) => s.href.startsWith("https://"))
+        .map((s) => s.href),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: siteConfig.brand.wordmark,
+      description: siteConfig.brand.metaDescription,
+      publisher: { "@id": `${SITE_URL}/#person` },
+      inLanguage: ["en", "ta"],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#service`,
+      name: `${siteConfig.brand.wordmark} — 1:1 Crypto & Digital Business Mentorship`,
+      url: SITE_URL,
+      image: `${SITE_URL}${SHARE_IMAGE}`,
+      provider: { "@id": `${SITE_URL}/#person` },
+      areaServed: ["India", "United Arab Emirates", "Sri Lanka", "Malaysia"],
+      availableLanguage: ["English", "Tamil"],
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -40,6 +137,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${bodoni.variable} ${montserrat.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <ThemeRegistry>
           <ThemePolarityProvider>
             <Navbar />

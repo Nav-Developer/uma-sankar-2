@@ -5,11 +5,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
 import PhoneIcon from "@mui/icons-material/Phone";
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import StorefrontIcon from "@mui/icons-material/Storefront";
 
 const PHONE = "+919XXXXXXXXX"; // TODO: client's number
-const WA = "919XXXXXXXXX"; // TODO: no + sign for wa.me
 
 const actions = [
   {
@@ -23,12 +21,6 @@ const actions = [
     href: "/contact#franchise",
     icon: StorefrontIcon,
     cls: "bg-gold-400 text-wine-950",
-  },
-  {
-    label: "WhatsApp Us",
-    href: `https://wa.me/${WA}?text=Hi%20Broffles%2C%20I%27m%20interested%20in%20a%20franchise`,
-    icon: WhatsAppIcon,
-    cls: "bg-[#3fa35c] text-white",
   },
 ];
 

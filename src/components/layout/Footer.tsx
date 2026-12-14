@@ -1,7 +1,7 @@
+import Link from "next/link";
 import { siteConfig } from "@/data/site";
 
 const { brand, contact, nav, socials, footer } = siteConfig;
-const WHATSAPP = `https://wa.me/${contact.whatsappDigits}`;
 const serif = { fontFamily: "var(--font-bodoni), serif" };
 
 export default function Footer() {
@@ -19,23 +19,28 @@ export default function Footer() {
           </span>
         </h2>
         <p className="mt-6 max-w-md text-ink-a/65">
-          Send a message on WhatsApp and we&rsquo;ll pick a time that suits you.
+          Send an email to{" "}
+          <a
+            href={`mailto:${contact.email}`}
+            className="underline decoration-ink-a/30 underline-offset-4 transition hover:text-ink-a"
+          >
+            {contact.email}
+          </a>{" "}
+          and we&rsquo;ll pick a time that suits you.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-md bg-ink-a px-7 py-3.5 text-sm font-semibold text-surface-a transition hover:opacity-85"
+            href={`mailto:${contact.email}`}
+            className="rounded-full bg-ink-a px-7 py-3.5 text-sm font-semibold text-surface-a transition hover:opacity-85"
           >
-            Chat on WhatsApp
+            Email to Book
           </a>
-          <a
-            href="#sessions"
-            className="rounded-md border border-ink-a/35 px-7 py-3.5 text-sm font-semibold transition hover:bg-ink-a hover:text-surface-a"
+          <Link
+            href="/#sessions"
+            className="rounded-full border border-ink-a/35 px-7 py-3.5 text-sm font-semibold transition hover:bg-ink-a hover:text-surface-a"
           >
-            See session fees
-          </a>
+            Explore 1:1 sessions
+          </Link>
         </div>
       </div>
 
@@ -58,14 +63,30 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <a
-                    href={n.href}
+                  <Link
+                    href={`/${n.href}`}
                     className="text-sm text-ink-a/60 transition hover:text-ink-a"
                   >
                     {n.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/gallery"
+                  className="text-sm text-ink-a/60 transition hover:text-ink-a"
+                >
+                  Gallery
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/privacy"
+                  className="text-sm text-ink-a/60 transition hover:text-ink-a"
+                >
+                  Privacy
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -95,14 +116,6 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-ink-a/60">
               <li>
                 <a
-                  href={`tel:+${contact.whatsappDigits}`}
-                  className="transition hover:text-ink-a"
-                >
-                  {contact.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a
                   href={`mailto:${contact.email}`}
                   className="break-all transition hover:text-ink-a"
                 >
@@ -119,7 +132,15 @@ export default function Footer() {
             {footer.disclaimer}
           </p>
           <div className="mt-6 flex flex-col gap-3 text-xs text-ink-a/50 sm:flex-row sm:items-center sm:justify-between">
-            <p>{footer.copyright}</p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <p>{footer.copyright}</p>
+              <Link
+                href="/privacy"
+                className="underline decoration-ink-a/25 underline-offset-4 transition hover:text-ink-a"
+              >
+                Privacy
+              </Link>
+            </div>
             <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <span>Website by</span>
               {footer.credits.map((c) => (

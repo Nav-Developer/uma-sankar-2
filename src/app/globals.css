@@ -132,6 +132,15 @@ section[id] {
   border-color: var(--ink-b);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink-b) 14%, transparent);
 }
+.light-field[aria-invalid="true"] {
+  border-color: #ef4444;
+  background-color: color-mix(in srgb, #ef4444 8%, var(--bg-b));
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+}
+.light-field[aria-invalid="true"]:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28);
+}
 
 .field {
   flex: 1;

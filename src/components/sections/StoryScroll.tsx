@@ -42,7 +42,7 @@ function CardOverlaySvg({
   id: string;
   reduced: boolean | null;
 }) {
-  if (id === "mother") {
+  if (id === "uncle") {
     return (
       <svg
         viewBox="0 0 260 220"
@@ -99,7 +99,7 @@ function CardOverlaySvg({
     );
   }
 
-  if (id === "bitcoin") {
+  if (id === "buy-btc" || id === "sold-btc") {
     return (
       <svg
         viewBox="0 0 260 220"
@@ -326,7 +326,7 @@ export default function StoryScroll() {
                   ? "bg-surface-a text-ink-a ring-1 ring-ink-a/10"
                   : "bg-surface-b-muted text-ink-b ring-1 ring-ink-b/12"
               }`}
-              style={{ top: `calc(5.5rem + ${i * 14}px)` }}
+              style={{ top: `calc(5.2rem + ${i * 12}px)` }}
             >
               <CardOverlaySvg id={b.id} reduced={reduced} />
 

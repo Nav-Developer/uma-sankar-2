@@ -92,28 +92,48 @@ const WHAT_I_NEVER_DO = [
 
 function HandwrittenSignature() {
   return (
-    <div className="pt-1" aria-label="Handwritten signature of Umasankar S">
+    <div className="pt-1" aria-label="Handwritten signature of S. Umasankar">
       <svg
-        viewBox="0 0 280 70"
+        viewBox="0 0 305 90"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="h-12 w-48 text-ink-b"
+        className="h-14 w-56 text-ink-b"
         role="img"
-        aria-label="Umasankar S signature"
+        aria-label="S. Umasankar signature"
       >
+        {/* Cursive S */}
         <path
-          d="M18 46C22 24 27 14 29 14C31 14 24 44 33 48C42 52 53 26 57 18C60 12 52 44 59 46C65 48 70 34 75 33C80 32 78 46 84 46C90 46 95 33 101 34C106 35 104 45 110 45C116 45 123 32 130 34C135 35 131 46 139 45C148 44 156 18 164 16C171 14 159 45 168 46C176 47 182 32 189 34C194 35 191 45 198 45C205 45 212 33 218 34C223 35 220 45 227 44C234 43 242 20 248 16C252 14 241 44 252 42C258 41 264 36 270 33"
+          d="M64 31C48 22 28 26 29 38C30 49 67 48 73 60C78 70 25 84 14 71C7 62 36 49 74 50"
           stroke="currentColor"
-          strokeWidth="1.9"
+          strokeWidth="2.3"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
+        {/* Period */}
+        <circle cx="93" cy="64" r="2.5" fill="currentColor" />
+        {/* Enclosing loop around Um */}
         <path
-          d="M28 58C86 53 168 51 258 55"
+          d="M126 30C112 37 109 67 124 72C142 78 164 58 163 34C162 15 135 11 119 29C109 41 112 66 132 61"
           stroke="currentColor"
-          strokeOpacity="0.45"
-          strokeWidth="1.5"
+          strokeWidth="2.2"
           strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Inner u-m strokes */}
+        <path
+          d="M122 50C125 58 131 58 134 48C136 56 142 56 145 47C148 54 153 55 157 46"
+          stroke="currentColor"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Sweeping top flourish & sankar tail */}
+        <path
+          d="M117 35C154 27 204 20 232 23C243 24 235 30 218 34C202 38 184 44 182 52C180 59 190 58 195 50C197 56 205 57 210 47C214 39 216 34 218 34M210 47C216 47 224 44 228 50C231 54 238 54 243 44C246 52 252 53 258 44C262 39 266 48 272 52C276 54 282 44 288 38"
+          stroke="currentColor"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
       </svg>
       <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-ink-b/55">

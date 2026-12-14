@@ -96,21 +96,21 @@ export default function SessionsSection({
                       {tier.title}
                     </h3>
 
-                    <div className="mt-4 flex items-baseline gap-2">
+                    <div className="mt-4 flex flex-wrap items-baseline gap-2.5">
                       <span
-                        className={`text-5xl ${
+                        className={`text-4xl sm:text-5xl ${
                           isOffline ? "text-ink-a" : "text-ink-b"
                         }`}
                         style={{ ...serif, fontWeight: 700 }}
                       >
-                        {tier.price}
+                        {tier.highlight}
                       </span>
                       <span
                         className={`text-xs font-semibold uppercase tracking-[0.14em] ${
                           isOffline ? "text-ink-a/60" : "text-ink-b/55"
                         }`}
                       >
-                        per session
+                        {tier.highlightSub}
                       </span>
                     </div>
 
