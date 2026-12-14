@@ -35,6 +35,7 @@ export const metadata: Metadata = {
     "Digital Business Mentorship",
     "1:1 Crypto Session",
     "India UAE Sri Lanka Malaysia",
+    "Finance",
   ],
   authors: [{ name: siteConfig.brand.fullName, url: SITE_URL }],
   creator: siteConfig.brand.fullName,
