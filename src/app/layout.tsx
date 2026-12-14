@@ -5,6 +5,7 @@ import { ThemePolarityProvider } from "@/components/ThemePolarityProvider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { siteConfig } from "@/data/site";
+import { getSiteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 const bodoni = Bodoni_Moda({ subsets: ["latin"], variable: "--font-bodoni" });
@@ -13,9 +14,9 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
 });
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || siteConfig.brand.siteUrl;
+const SITE_URL = getSiteUrl();
 const SHARE_IMAGE = "/images/og-image.jpg";
+const SHARE_IMAGE_URL = `${SITE_URL}${SHARE_IMAGE}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -71,9 +72,11 @@ export const metadata: Metadata = {
     description: siteConfig.brand.metaDescription,
     images: [
       {
-        url: SHARE_IMAGE,
-        width: 706,
-        height: 1000,
+        url: SHARE_IMAGE_URL,
+        secureUrl: SHARE_IMAGE_URL,
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
         alt: `${siteConfig.brand.fullName} — ${siteConfig.brand.title}`,
       },
     ],
@@ -82,7 +85,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.brand.metaTitle,
     description: siteConfig.brand.metaDescription,
-    images: [SHARE_IMAGE],
+    images: [SHARE_IMAGE_URL],
   },
 };
 

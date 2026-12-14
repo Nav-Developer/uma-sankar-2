@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/data/site";
+import { getSiteUrl } from "@/lib/siteUrl";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.trim() || siteConfig.brand.siteUrl;
+  const baseUrl = getSiteUrl();
   const now = new Date();
 
   return [

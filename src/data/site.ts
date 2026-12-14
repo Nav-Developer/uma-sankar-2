@@ -249,8 +249,7 @@ export const siteConfig: SiteConfig = {
     metaTitle: "Umasankar S | Crypto Strategist & Mentor",
     metaDescription:
       "Crypto Strategist & Mentor in Madurai, Tamil Nadu — helping everyday people and business owners understand Bitcoin, Beldex, and digital business in plain Tamil and English.",
-    // TODO: Update with final production domain when deployed
-    siteUrl: "https://elevatewithumasankar.com",
+    siteUrl: "https://uma-sankar-2.vercel.app",
     location: "Madurai, Tamil Nadu, India",
     // TODO: Add verified street / office address in Madurai
     fullAddress: "Madurai, Tamil Nadu, India · By Prior Appointment",
